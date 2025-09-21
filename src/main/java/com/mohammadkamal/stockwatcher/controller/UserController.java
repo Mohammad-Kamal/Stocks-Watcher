@@ -1,10 +1,9 @@
 package com.mohammadkamal.stockwatcher.controller;
 
-import com.mohammadkamal.stockwatcher.exception.ResourceNotFoundException;
+import com.mohammadkamal.stockwatcher.dto.UserRegisterRequestDto;
+import com.mohammadkamal.stockwatcher.dto.UserResponseDto;
 import com.mohammadkamal.stockwatcher.model.User;
 import com.mohammadkamal.stockwatcher.service.UserService;
-import org.springframework.http.RequestEntity;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,15 +20,13 @@ public class UserController {
     }
 
     @PostMapping
-    public void registerUser(@RequestBody User user){
+    public void registerUser(@RequestBody UserRegisterRequestDto user){
         userService.registerUser(user);
     }
 
     @GetMapping("/email")
-    public ResponseEntity<User> getUserByEmail(@PathVariable String email){
-        return userService.getUserByEmail(email)
-                .map(ResponseEntity::ok)
-                .orElseThrow(() -> new ResourceNotFoundException("User with email: " + email + " not found"));
+    public UserResponseDto getUserByEmail(@PathVariable String email){
+        return userService.getUserByEmail(email);
     }
 
     @GetMapping

@@ -8,6 +8,6 @@ import java.util.Optional;
 public interface StockService {
 
     void addStock(Stock stock);
-    Optional<Stock> getStockBySymbol(String symbol);
+    Stock getStockBySymbol(String symbol);
     List<Stock> getAllStock();
 }

@@ -3,6 +3,8 @@ package com.mohammadkamal.stockwatcher.controller;
 import com.mohammadkamal.stockwatcher.exception.ResourceNotFoundException;
 import com.mohammadkamal.stockwatcher.model.Stock;
 import com.mohammadkamal.stockwatcher.service.StockService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,23 +21,23 @@ public class StockController {
     }
 
     @PostMapping
-    public void addStock(@PathVariable Stock stock){
+    public ResponseEntity<Stock> addStock(@RequestBody @Valid Stock stock){
 
         stockService.addStock(stock);
+        return ResponseEntity.status(HttpStatus.CREATED).body(stock);
     }
 
-    @GetMapping("/symbol")
+    @GetMapping("/{symbol}")
     public ResponseEntity<Stock> getStockBySymbol(@PathVariable String symbol){
 
-        return stockService.getStockBySymbol(symbol)
-                .map(ResponseEntity::ok)
-                .orElseThrow(() -> new ResourceNotFoundException("Stock with symbol " + symbol + " not found"));
+        Stock stock = stockService.getStockBySymbol(symbol);
+        return ResponseEntity.ok(stock);
     }
 
     @GetMapping
-    public List<Stock> getAllStock(){
+    public ResponseEntity<List<Stock>> getAllStock(){
 
-        return stockService.getAllStock();
+        return ResponseEntity.ok(stockService.getAllStock());
     }
 
 }
