@@ -2,19 +2,15 @@ package com.mohammadkamal.stockwatcher.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
-import lombok.*;
-import org.antlr.v4.runtime.misc.NotNull;
-
-import javax.annotation.processing.Generated;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 @Entity
+@Table(name = "users")
 public class User {
+
     @Id
     @GeneratedValue
     private Long id;
@@ -31,20 +27,85 @@ public class User {
     private String email;
 
     @NotNull
-    private Integer age;
-
-    @NotNull
     private LocalDate birthDate;
 
     @ManyToMany
     @JoinTable(
-            name = "favorite_stock",
+            name = "favorite_stocks",
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "stock_id")
     )
-    private List<Stock> favoriteStock= new ArrayList<>();
+    private List<Stock> favoriteStocks= new ArrayList<>();
 
-    @OneToMany(mappedBy = "user")
-    private List<StockAlert> stockAlert = new ArrayList<>();
+    @OneToMany(mappedBy = "users")
+    private List<StockAlert> stockAlerts = new ArrayList<>();
+
+
+    public User() {
+    }
+
+    public User(String firstName, String lastName, String email, LocalDate birthDate) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.birthDate = birthDate;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    public List<Stock> getFavoriteStocks() {
+        return favoriteStocks;
+    }
+
+    public void setFavoriteStocks(List<Stock> favoriteStocks) {
+        this.favoriteStocks = favoriteStocks;
+    }
+
+    public List<StockAlert> getStockAlerts() {
+        return stockAlerts;
+    }
+
+    public void setStockAlerts(List<StockAlert> stockAlerts) {
+        this.stockAlerts = stockAlerts;
+    }
+
 
 }
