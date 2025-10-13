@@ -55,8 +55,7 @@ public class StockAlertServiceImpl implements StockAlertService{
 
     @Override
     public List<StockAlert> getAlerts(Long userId) {
-
-        return stockAlertRepository.findByUserId(userId);
+        return List.of();
     }
 
 }

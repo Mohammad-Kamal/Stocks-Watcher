@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "users")
+@Table(name = "user")
 public class User {
 
     @Id
@@ -29,16 +29,20 @@ public class User {
     @NotNull
     private LocalDate birthDate;
 
-    @ManyToMany
-    @JoinTable(
-            name = "favorite_stocks",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "stock_id")
-    )
-    private List<Stock> favoriteStocks= new ArrayList<>();
+//    @ManyToMany
+//    @JoinTable(
+//            name = "favorite_stocks",
+//            joinColumns = @JoinColumn(name = "user_id"),
+//            inverseJoinColumns = @JoinColumn(name = "stock_id")
+//    )
+//    private List<Stock> favoriteStocks= new ArrayList<>();
+
+
+    @OneToMany(mappedBy = "user_id")
+    private List<FavorateStock> favorateStocks;
 
     @OneToMany(mappedBy = "users")
-    private List<StockAlert> stockAlerts = new ArrayList<>();
+    private List<StockAlert> stockAlerts;
 
 
     public User() {
@@ -91,21 +95,23 @@ public class User {
         this.birthDate = birthDate;
     }
 
-    public List<Stock> getFavoriteStocks() {
-        return favoriteStocks;
-    }
+    // legacy code
 
-    public void setFavoriteStocks(List<Stock> favoriteStocks) {
-        this.favoriteStocks = favoriteStocks;
-    }
+//    public List<Stock> getFavoriteStocks() {
+//        return favoriteStocks;
+//    }
+//
+//    public void setFavoriteStocks(List<Stock> favoriteStocks) {
+//        this.favoriteStocks = favoriteStocks;
+//    }
 
-    public List<StockAlert> getStockAlerts() {
-        return stockAlerts;
-    }
-
-    public void setStockAlerts(List<StockAlert> stockAlerts) {
-        this.stockAlerts = stockAlerts;
-    }
+//    public List<StockAlert> getStockAlerts() {
+//        return stockAlerts;
+//    }
+//
+//    public void setStockAlerts(List<StockAlert> stockAlerts) {
+//        this.stockAlerts = stockAlerts;
+//    }
 
 
 }

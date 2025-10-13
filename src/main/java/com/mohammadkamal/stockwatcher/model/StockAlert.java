@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table (name = "stock_alerts")
+@Table (name = "stock_alert")
 public class StockAlert {
 
     @Id

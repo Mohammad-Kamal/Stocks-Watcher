@@ -21,37 +21,15 @@ public class UserServiceImpl implements UserService{
     @Override
     public void registerUser(UserRegisterRequestDto user) {
 
-        if(userRepository.findByEmail(user.getEmail()).isPresent()){
-            throw new ResourceAlreadyExistException("The user with email: " + user.getEmail() + " is already exist");
-        }
-
-        User newUser = new User();
-        newUser.setFirstName(user.getFirstName());
-        newUser.setLastName(user.getLastName());
-        newUser.setEmail(user.getEmail());
-        newUser.setBirthDate(user.getBirthdate());
-
-        userRepository.save(newUser);
     }
 
     @Override
     public UserResponseDto getUserByEmail(String email) {
-        if(userRepository.findByEmail(email).isPresent())
-        {
-            throw new ResourceNotFoundException("User with email: " + email + " not found");
-        }
-
-        UserResponseDto user = new UserResponseDto();
-        user.setUserId(user.getUserId());
-        user.setFirstName(user.getFirstName());
-        user.setLastName(user.getLastName());
-        user.setEmail(user.getEmail());
-
-        return user;
+        return null;
     }
 
     @Override
     public List<User> listAllUsers() {
-        return userRepository.findAll();
+        return List.of();
     }
 }

@@ -20,23 +20,19 @@ public class StockServiceImpl implements StockService{
         this.stockRepository = stockRepository;
     }
 
+
     @Override
     public void addStock(Stock stock) {
-        if(stockRepository.findBySymbol(stock.getSymbol()).isPresent()){
-            throw new ResourceAlreadyExistException("The stock with symbol " + stock.getSymbol() + " is already exists.");
-        }
-        stockRepository.save(stock);
+
     }
 
     @Override
     public Stock getStockBySymbol(String symbol) {
-
-        return stockRepository.findBySymbol(symbol)
-                .orElseThrow(() -> new ResourceNotFoundException("Stock with symbol: " + symbol + " dosen`t exists"));
+        return null;
     }
 
     @Override
     public List<Stock> getAllStock() {
-        return stockRepository.findAll();
+        return List.of();
     }
 }
