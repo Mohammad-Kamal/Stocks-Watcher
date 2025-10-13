@@ -8,5 +8,6 @@ import java.util.List;
 public interface StockAlertService {
 
     void createStockAlert(Long userId, Long stockId, BigDecimal targetPrice);
-    List<StockAlert> getAlertsForUser(Long userId);
+    StockAlert getAlert(Long userId, Long alertId);
+    List<StockAlert> getAlerts(Long userId);
 }

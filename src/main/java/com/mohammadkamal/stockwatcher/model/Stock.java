@@ -33,11 +33,12 @@ public class Stock {
     @Column(name = "last_updated")
     private LocalDateTime lastUpdated;
 
-    @ManyToMany(mappedBy = "favoriteStock")
-    private List<User> users = new ArrayList<>();
 
-    @OneToMany(mappedBy = "stock")
-    private List<StockAlert> stockAlerts = new ArrayList<>();
+//   Not needed BI directional relation
+//    @ManyToMany(mappedBy = "favoriteStock")
+//    private List<User> users = new ArrayList<>();
+//    @OneToMany(mappedBy = "stock")
+//    private List<StockAlert> stockAlerts = new ArrayList<>();
 
     @PrePersist
     public void prePersist() {
@@ -87,28 +88,28 @@ public class Stock {
         this.companyName = companyName;
     }
 
-    public List<User> getUsers() {
-        return users;
-    }
+//    public List<User> getUsers() {
+//        return users;
+//    }
+//
+//    public void setUsers(List<User> users) {
+//        this.users = users;
+//    }
 
-    public void setUsers(List<User> users) {
-        this.users = users;
-    }
-
-    public List<StockAlert> getStockAlerts() {
-        return stockAlerts;
-    }
-
-    public void setStockAlerts(List<StockAlert> stockAlert) {
-        this.stockAlerts = stockAlert;
-    }
+//    public List<StockAlert> getStockAlerts() {
+//        return stockAlerts;
+//    }
+//
+//    public void setStockAlerts(List<StockAlert> stockAlert) {
+//        this.stockAlerts = stockAlert;
+//    }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof Stock)) return false;
         Stock stock = (Stock) o;
-        return Objects.equals(symbol, stock.symbol); // symbol فريد
+        return Objects.equals(symbol, stock.symbol);
     }
 
     @Override

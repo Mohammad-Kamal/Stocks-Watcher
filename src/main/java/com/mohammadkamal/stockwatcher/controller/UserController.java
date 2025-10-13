@@ -1,13 +1,10 @@
 package com.mohammadkamal.stockwatcher.controller;
 
-import com.mohammadkamal.stockwatcher.dto.UserRegisterRequestDto;
-import com.mohammadkamal.stockwatcher.dto.UserResponseDto;
 import com.mohammadkamal.stockwatcher.model.User;
 import com.mohammadkamal.stockwatcher.service.UserService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/user")
