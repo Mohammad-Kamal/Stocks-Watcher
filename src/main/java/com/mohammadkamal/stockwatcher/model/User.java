@@ -28,15 +28,7 @@ public class User {
 
     @NotNull
     private LocalDate birthDate;
-
-//    @ManyToMany
-//    @JoinTable(
-//            name = "favorite_stocks",
-//            joinColumns = @JoinColumn(name = "user_id"),
-//            inverseJoinColumns = @JoinColumn(name = "stock_id")
-//    )
-//    private List<Stock> favoriteStocks= new ArrayList<>();
-
+    
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<FavoriteStock> favoriteStocks;
