@@ -38,10 +38,10 @@ public class User {
 //    private List<Stock> favoriteStocks= new ArrayList<>();
 
 
-    @OneToMany(mappedBy = "user_id")
-    private List<FavorateStock> favorateStocks;
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<FavoriteStock> favoriteStocks;
 
-    @OneToMany(mappedBy = "users")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<StockAlert> stockAlerts;
 
 
@@ -93,6 +93,24 @@ public class User {
 
     public void setBirthDate(LocalDate birthDate) {
         this.birthDate = birthDate;
+    }
+
+    public List<FavoriteStock> getFavorateStocks() {
+        return favoriteStocks;
+    }
+
+//    public void addFavorateStock(FavorateStock )
+
+    public void setFavorateStocks(List<FavoriteStock> favoriteStocks) {
+        this.favoriteStocks = favoriteStocks;
+    }
+
+    public List<StockAlert> getStockAlerts() {
+        return stockAlerts;
+    }
+
+    public void setStockAlerts(List<StockAlert> stockAlerts) {
+        this.stockAlerts = stockAlerts;
     }
 
     // legacy code

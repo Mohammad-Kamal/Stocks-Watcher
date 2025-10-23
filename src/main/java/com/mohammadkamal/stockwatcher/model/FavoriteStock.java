@@ -3,9 +3,11 @@ package com.mohammadkamal.stockwatcher.model;
 import jakarta.persistence.*;
 import org.springframework.boot.autoconfigure.web.WebProperties;
 
+import java.time.LocalDateTime;
+
 @Entity
-@Table(name = "favorate_stock")
-public class FavorateStock {
+@Table(name = "favorite_stock")
+public class FavoriteStock {
 
     @Id
     @GeneratedValue
@@ -17,10 +19,33 @@ public class FavorateStock {
     @Column(name = "stock_id")
     private Long stockId;
 
-    public FavorateStock() {
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    public void prePersist() {
+        createdAt = LocalDateTime.now();
     }
 
-    public FavorateStock(Long id, Long userId, Long stockId) {
+
+    @ManyToOne(cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    @ManyToOne(cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
+    @JoinColumn(name = "stock_id")
+    private Stock stock;
+
+
+
+
+
+
+
+    public FavoriteStock() {
+    }
+
+    public FavoriteStock(Long id, Long userId, Long stockId) {
         this.id = id;
         this.userId = userId;
         this.stockId = stockId;
@@ -48,5 +73,9 @@ public class FavorateStock {
 
     public void setStockId(Long stockId) {
         this.stockId = stockId;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 }

@@ -5,8 +5,6 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
 
@@ -33,6 +31,8 @@ public class Stock {
     @Column(name = "last_updated")
     private LocalDateTime lastUpdated;
 
+
+    
 
 //   Not needed BI directional relation
 //    @ManyToMany(mappedBy = "favoriteStock")
