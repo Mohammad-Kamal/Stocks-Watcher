@@ -28,7 +28,7 @@ public class User {
 
     @NotNull
     private LocalDate birthDate;
-    
+
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<FavoriteStock> favoriteStocks;
@@ -91,7 +91,7 @@ public class User {
         return favoriteStocks;
     }
 
-//    public void addFavorateStock(FavorateStock )
+
 
     public void setFavorateStocks(List<FavoriteStock> favoriteStocks) {
         this.favoriteStocks = favoriteStocks;
