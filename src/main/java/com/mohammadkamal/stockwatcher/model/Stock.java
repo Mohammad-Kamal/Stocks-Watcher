@@ -79,22 +79,6 @@ public class Stock {
         this.companyName = companyName;
     }
 
-//    public List<User> getUsers() {
-//        return users;
-//    }
-//
-//    public void setUsers(List<User> users) {
-//        this.users = users;
-//    }
-
-//    public List<StockAlert> getStockAlerts() {
-//        return stockAlerts;
-//    }
-//
-//    public void setStockAlerts(List<StockAlert> stockAlert) {
-//        this.stockAlerts = stockAlert;
-//    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
