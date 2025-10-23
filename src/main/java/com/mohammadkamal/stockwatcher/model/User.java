@@ -105,23 +105,6 @@ public class User {
         this.stockAlerts = stockAlerts;
     }
 
-    // legacy code
-
-//    public List<Stock> getFavoriteStocks() {
-//        return favoriteStocks;
-//    }
-//
-//    public void setFavoriteStocks(List<Stock> favoriteStocks) {
-//        this.favoriteStocks = favoriteStocks;
-//    }
-
-//    public List<StockAlert> getStockAlerts() {
-//        return stockAlerts;
-//    }
-//
-//    public void setStockAlerts(List<StockAlert> stockAlerts) {
-//        this.stockAlerts = stockAlerts;
-//    }
 
 
 }
