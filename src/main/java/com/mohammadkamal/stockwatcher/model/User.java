@@ -105,6 +105,4 @@ public class User {
         this.stockAlerts = stockAlerts;
     }
 
-
-
 }
