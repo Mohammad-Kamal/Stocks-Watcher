@@ -31,15 +31,6 @@ public class Stock {
     @Column(name = "last_updated")
     private LocalDateTime lastUpdated;
 
-
-    
-
-//   Not needed BI directional relation
-//    @ManyToMany(mappedBy = "favoriteStock")
-//    private List<User> users = new ArrayList<>();
-//    @OneToMany(mappedBy = "stock")
-//    private List<StockAlert> stockAlerts = new ArrayList<>();
-
     @PrePersist
     public void prePersist() {
         lastUpdated = LocalDateTime.now();
